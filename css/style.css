@@ -781,7 +781,7 @@ body::before {
 }
 
 .english {
-  color: var(--muted);
+  color: var(--ink);
 }
 
 
