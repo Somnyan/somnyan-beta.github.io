@@ -1247,7 +1247,7 @@ async function initSchedule() {
       return `
         <div class="page-heading">
           <h1>FAQ</h1>
-          <p>Got Questions? / よくある質問</p>
+          <p>FREQUENTLY ASKED QUESTIONS / よくある質問</p>
         </div>
 
         <section class="faq-list">
