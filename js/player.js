@@ -29,7 +29,7 @@
     config.streamUrl ||
     "https://a3.asurahosting.com/listen/somnyan_in-ter-face/radio.mp3";
 
-  const REFRESH_MS = 9000;
+  const REFRESH_MS = 1000;
 
   const MARQUEE_GAP = 48;
   const MARQUEE_SPEED = 35;
