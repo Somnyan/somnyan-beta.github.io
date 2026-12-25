@@ -1225,9 +1225,9 @@ async function initSchedule() {
             ],
             [
               "なぜSomnyan In-ter-faceという名前なのですか？",
-              "Somnia（夢）とCat（猫）、そしてIn-yer-face劇場のフィロソフィーに影響を受けたIndependent Terminal for Facetiousness(ふざけた独立ターミナル)だからです。",
+              "Somnia（夢）と猫をモチーフにしたインターフェイスであり、In-yer-face劇場のフィロソフィーに影響を受けたIndependent Terminal for Facetiousness(ふざけた独立ターミナル)だからです。",
               "Why is it called Somnyan In-ter-face?",
-              "This is because this project draws inspiration from ‘Somnia (Dream)’ and the philosophy of In-yer-face Theatre, and also because we operate under the slogan ‘Independent Terminal for Facetiousness’. Besides, we absolutely love cats."
+              "This is because it is an interface featuring motifs of somnia and cats(nyan), and is an ‘Independent Terminal for Facetiousness’influenced by the philosophy of In-yer-face theatre."
             ]
             
           ]
