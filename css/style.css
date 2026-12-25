@@ -708,7 +708,7 @@ body::before {
   position: fixed;
   z-index: -1;
 
-  top: calc(var(--ticker-height) + var(--player-height) + 40svh);
+  top: calc(var(--ticker-height) + var(--player-height) + 46svh);
 
   left: auto;
   right: -12%;
@@ -1654,7 +1654,7 @@ body::before {
   }
 
     .home-cat {
-    left: clamp(-2%, 3vw, 20%);
+    left: clamp(-2%, 25vw, 30%);
     right: auto;
 }
 

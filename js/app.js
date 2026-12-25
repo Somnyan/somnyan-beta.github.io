@@ -1169,7 +1169,21 @@ async function initSchedule() {
               "はい。権利者または正当な権限を持つ代理人から連絡をいただければ、内容を確認したうえで放送停止・プレイリストからの削除に対応します。",
               "Can I have my own music removed from the broadcast?",
               "Yes. If you, as the rights holder or a duly authorised representative, contact us, we will verify the details and take action to suspend the broadcast or remove the track from the playlist."
+            ],
+            [
+              "DistroKidなどの音楽配信代行サービスを利用している楽曲も応募できますか？",
+"はい。DistroKidなどのディストリビューションサービスを利用していること自体は、放送の妨げになりません。ただし、配信代行サービスや関連サービスに放送・配信に関する権利を委託している場合は、必要な許諾を得られることを事前にご確認ください。",
+"Can I submit tracks that are distributed via music distribution services such as DistroKid?",
+"Yes. The fact that you are using a distribution service such as DistroKid does not in itself prevent the broadcast. However, if you have entrusted the rights relating to broadcasting and distribution to a distribution service or related service, please ensure in advance that you can obtain the necessary authorisation. "
+            ],
+            [
+              "SoundExchangeやPPLなど、実演家の権利管理団体に登録している場合、放送できますか？",
+"団体への登録のみを理由に、放送対象外となることはありません。ただし、団体に委託している権利の種類や管理地域によっては、個別の許諾が必要となる場合があります。応募の際は、登録団体と委託している権利の範囲をお知らせください。",
+"If I am registered with a performers’ rights organisation such as SoundExchange or PPL, can I broadcast my music?",
+"Registration with such an organisation alone does not disqualify you from broadcasting. However, depending on the type of rights you have entrusted to the organisation and the geographical area covered, individual authorisation may be required. When submitting your entry, please inform us of the organisation with which you are registered and the scope of the rights you have entrusted to them."
             ]
+            
+
           ]
         },
         {
@@ -1214,7 +1228,7 @@ async function initSchedule() {
               "Somnia（夢）とCat（猫）、そしてIn-yer-face劇場のフィロソフィーに影響を受けたIndependent Terminal for Facetiousness(ふざけた独立ターミナル)だからです。",
               "Why is it called Somnyan In-ter-face?",
               "This is because this project draws inspiration from ‘Somnia (Dream)’ and the philosophy of In-yer-face Theatre, and also because we operate under the slogan ‘Independent Terminal for Facetiousness’. Besides, we absolutely love cats."
-            ],
+            ]
             
           ]
         }
