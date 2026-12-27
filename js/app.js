@@ -1764,9 +1764,7 @@ async function initSchedule() {
   function animateCatOut() {
     const cat = outlet.querySelector("[data-home-cat]");
 
-    if (!cat || !cat.animate || reducedMotion.matches) {
-      return Promise.resolve();
-    }
+
 
     const animation = cat.animate(
       [
@@ -1805,9 +1803,8 @@ async function initSchedule() {
   /* Cat slides in horizontally */
 
   function animateCatIn(cat) {
-    if (!cat || !cat.animate || reducedMotion.matches) {
-      return Promise.resolve();
-    }
+    
+    
 
     const animation = cat.animate(
       [
