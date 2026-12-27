@@ -44,6 +44,7 @@
   let lastArtwork = "";
   let artwork = null;
   let pendingArtwork = null;
+  let currentMediaMetadata = null;
 
 
   // 02. Helpers
@@ -109,47 +110,55 @@
     if (!mediaSession) return;
 
     try {
-      mediaSession.playbackState =
-        audio.paused || audio.muted ? "paused" : "playing";
+     mediaSession.playbackState =
+        audio.paused ? "paused" : "playing";
     } catch (error) {
-      console.warn("Media playback state update failed:", error);
+     console.warn("Media playback state update failed:", error);
     }
   }
 
   function updateMediaMetadata(artist, title, playlist, artworkURL) {
-    if (!mediaSession || typeof MediaMetadata === "undefined") return;
+  if (!mediaSession || typeof MediaMetadata === "undefined") return;
 
-    const metadata = {
-      title: title,
-      artist: artist,
-      album: playlist,
-      artwork: []
-    };
+  const metadata = {
+    title,
+    artist,
+    album: playlist,
+    artwork: []
+  };
 
-    if (typeof artworkURL === "string" && artworkURL.trim()) {
-      try {
-        const image = new URL(artworkURL.trim());
-
-        if (image.protocol === "https:") {
-          metadata.artwork = [
-            {
-              src: image.href,
-              sizes: "512x512",
-              type: "image/jpeg"
-            }
-          ];
-        }
-      } catch (error) {
-        console.warn("Invalid artwork URL:", error);
-      }
-    }
-
+  if (typeof artworkURL === "string" && artworkURL.trim()) {
     try {
-      mediaSession.metadata = new MediaMetadata(metadata);
+      const image = new URL(artworkURL.trim());
+
+      if (image.protocol === "https:") {
+        metadata.artwork = [{
+          src: image.href,
+          sizes: "512x512"
+        }];
+      }
     } catch (error) {
-      console.warn("Media metadata update failed:", error);
+      console.warn("Invalid artwork URL:", error);
     }
   }
+
+  currentMediaMetadata = metadata;
+
+  // 再生中なら即座に反映
+  if (!audio.paused) {
+    publishMediaMetadata();
+  }
+}
+
+function publishMediaMetadata() {
+  if (!mediaSession || !currentMediaMetadata) return;
+
+  try {
+    mediaSession.metadata = new MediaMetadata(currentMediaMetadata);
+  } catch (error) {
+    console.warn("Media metadata update failed:", error);
+  }
+}
 
   // OS側の再生・一時停止操作
   if (mediaSession && typeof mediaSession.setActionHandler === "function") {
@@ -258,7 +267,10 @@
 
   play.addEventListener("click", toggleMute);
 
-  audio.addEventListener("playing", updatePlaybackStatus);
+  audio.addEventListener("playing", () => {
+    publishMediaMetadata();
+    updatePlaybackStatus();
+  });
 
   audio.addEventListener("pause", updatePlaybackStatus);
 
