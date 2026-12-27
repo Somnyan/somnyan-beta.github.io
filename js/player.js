@@ -160,28 +160,25 @@ function publishMediaMetadata() {
   }
 }
 
-  // OS側の再生・一時停止操作
-  if (mediaSession && typeof mediaSession.setActionHandler === "function") {
-    try {
-      mediaSession.setActionHandler("play", () => {
-        if (audio.paused) {
-          startPlayback();
-        } else {
-          audio.muted = false;
-          updatePlaybackStatus();
-        }
-      });
+// OS側の再生・一時停止操作
+if (
+  mediaSession &&
+  typeof mediaSession.setActionHandler === "function"
+) {
+  try {
+    mediaSession.setActionHandler("play", () => {
+      startPlayback();
+    });
 
-      mediaSession.setActionHandler("pause", () => {
-        if (!audio.paused) {
-          audio.muted = true;
-          updatePlaybackStatus();
-        }
-      });
-    } catch (error) {
-      console.warn("Media action handler setup failed:", error);
-    }
+    mediaSession.setActionHandler("pause", () => {
+      audio.pause();
+      updatePlaybackStatus();
+    });
+
+  } catch (error) {
+    console.warn("Media action handler setup failed:", error);
   }
+}
 
 
   // 04. Playback and mute
@@ -223,15 +220,7 @@ function startPlayback() {
     audio.src = STREAM_URL;
   }
 
-  // Safari向け：再生操作時にセッションを初期化
-  if (mediaSession) {
-    try {
-      mediaSession.playbackState = "none";
-      publishMediaMetadata();
-    } catch (error) {
-      console.warn("Media session initialization failed:", error);
-    }
-  }
+
 
   audio.muted = false;
 
