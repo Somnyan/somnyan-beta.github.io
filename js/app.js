@@ -1672,24 +1672,46 @@ async function initSchedule() {
       </section>
     `,
 
-    /* SHOP */
+    /* Support */
 
     shop: () => {
       const shopURL = safeURL(config.shopUrl);
 
       return `
         <div class="page-heading">
-          <h1>SHOP</h1>
-          <p>MERCHANDISE / 物販</p>
+          <h1>SUPPORT</h1>
+          <p>SUPPORT OUR RADIO STATION / ご支援について</p>
         </div>
 
         <section class="panel">
+
+          <p>
+          We aim to be a non-profit radio station that stands together with independent artists.<br>
+          If you share our vision, we would appreciate your donation for operating funds and to further develop this radio.<br>
+          Donations will be used to sustain and expand the activities of this radio, such as server upgrades and site maintenance.<br>
+
+          私たちは非営利であり、独立して活動するアーティストと共にあるラジオを目指しています。</br>
+          私たちの理念に共感してくださるならば、このラジオを存続させるために運営資金のご寄付をいただけると幸いです。
+          </p>
+
+                <p><a
+                  class="shop-button"
+                  href="https://www.paypal.com/paypalme/somnyan" 
+                  target="_blank" 
+                  rel="noopener noreferrer">
+                  CLICK HERE TO SUPPORT US ↗</a></p>
+
+       
+          
+
 
           <p>
             Would you like to show your love of music and cats by wearing our T-shirts and merchandise?<br>
             We’d be delighted if you found something you like.<br>
             ラジオのグッズも作っています。リンクからどうぞ。
           </p>
+
+         
 
           ${
             shopURL
@@ -1705,7 +1727,17 @@ async function initSchedule() {
               `
               : ""
           }
-
+          <br>
+           <div class="merch-section">
+            <iframe class="merch-items" frameborder="0" src="https://catfeeder.theshop.jp/items/169675666/widget" ></iframe>
+            <iframe class="merch-items" frameborder="0" src="https://catfeeder.theshop.jp/items/169677687/widget" ></iframe>
+            <iframe class="merch-items" frameborder="0" src="https://catfeeder.theshop.jp/items/169676736/widget" ></iframe>
+            <iframe class="merch-items" frameborder="0" src="https://catfeeder.theshop.jp/items/169678400/widget" ></iframe>
+            <iframe class="merch-items" frameborder="0" src="https://catfeeder.theshop.jp/items/169677268/widget" ></iframe>
+            <iframe class="merch-items" frameborder="0" src="https://catfeeder.theshop.jp/items/169684790/widget/" ></iframe>
+            <iframe class="merch-items" frameborder="0" src="https://catfeeder.theshop.jp/items/169676339/widget" ></iframe>
+            <iframe class="merch-items" frameborder="0" src="https://catfeeder.theshop.jp/items/169675828/widget" ></iframe>
+          </div>
         </section>
       `;
     }
@@ -1752,6 +1784,8 @@ async function initSchedule() {
       ? "noindex,nofollow"
       : "index,follow";
   }
+
+  
 
   /* 07. Page transitions
   --------------------------------------------------------- */
@@ -1804,7 +1838,7 @@ async function initSchedule() {
 
   function animateCatIn(cat) {
     
-    
+
 
     const animation = cat.animate(
       [

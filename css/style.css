@@ -26,8 +26,10 @@
   /* Fonts */
   
   --mono: monospace;
-  --sans: arial,"Noto Sans JP", sans-serif;
-  --strong: Helvetica,"Noto Sans JP", "Yu Gothic", arial, sans-serif;
+  --sans: Arial, "Noto Sans JP", sans-serif;
+  --strong: Helvetica, "Noto Sans JP", "Yu Gothic", Arial, sans-serif;
+  --title: "Space Grotesk", Helvetica, sans-serif;
+
 
   /* Background */
   --home-bg-image: url("../assets/somnyan-home-bg.webp");
@@ -96,7 +98,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1 {
+h1,
+h2,
+h3 {
   font-family: var(--strong);
 }
 
@@ -636,8 +640,8 @@ body::before {
 .page-heading h1 {
   max-width: 100%;
   margin: 0 0 var(--space-6);
-  font: 700 clamp(40px, 7vw, 60px)/.95 var(--strong);
-  letter-spacing: -.02em;
+  font: 700 clamp(40px, 7vw, 60px)/.95 var(--title);
+  letter-spacing: 0.02em;
   overflow-wrap: anywhere;
 }
 
@@ -681,21 +685,21 @@ body::before {
 
 .hero-title {
   margin: 0;
-  color: var(--ink);
-      font: 700 clamp(40px, 7vw, 60px) / .95 var(--strong);
-  letter-spacing: -.02em;
+  max-width: 100%;
+  font: 700 clamp(40px, 7vw, 60px)/.95 var(--title);
+  letter-spacing: 0.02em;
 }
 
 .hero-title span {
   font-size: .54em;
-  letter-spacing: -.02em;
+  letter-spacing: 0.02em;
 }
 
 .home-hero p {
   max-width: 480px;
   margin: 0;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
   line-height: var(--leading-loose);
 }
@@ -757,7 +761,7 @@ body::before {
 
 .panel h2 {
   margin: 0 0 var(--space-5);
-  font: 700 clamp(18px, 3vw, 28px)/1.4 var(--strong);
+  font: 700 clamp(18px, 3vw, 28px)/1.4 var(--title);
   letter-spacing: -.02em;
 }
 
@@ -1121,7 +1125,30 @@ body::before {
 }
 
 
-/* 13. FOOTER
+/* 13. Support
+   --------------------------------------------------------- */
+
+.merch-section { 
+  padding: 32px 0;
+  display: flex;
+  flex-wrap: wrap;  
+  gap: 8px;
+  align-items: center;
+  max-width : 1024px; 
+}
+
+.merch-items {
+  width : 248px;
+  height: 380px;
+}
+
+.shop-button{
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+
+/* 14. FOOTER
    --------------------------------------------------------- */
 
 .site-footer {
@@ -1183,7 +1210,7 @@ body::before {
 }
 
 
-/* 14. ENGLISH JUMP
+/* 15. ENGLISH JUMP
    --------------------------------------------------------- */
 
 .english-jump {
@@ -1191,191 +1218,6 @@ body::before {
 }
 
 
-
-/* 15. ANALOG TRANSITION
-   --------------------------------------------------------- */
-
-.analog-noise {
-  position: fixed;
-  z-index: 9999;
-  top: calc(var(--ticker-height) + var(--player-height));
-  right: 0;
-  bottom: 0;
-  left: 0;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  /* 暗い走査線 */
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px,
-      transparent 2px,
-      rgba(20, 20, 20, 0.2) 3px,
-      transparent 4px
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(37, 37, 37, 0.2) 0px,
-      rgba(119, 119, 119, 0.1) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-}
-
-/* 暗色のドットノイズ */
-.analog-noise::before {
-  position: absolute;
-  inset: -50%;
-  content: "";
-
-  background-image:
-    repeating-radial-gradient(
-      circle at 50% 50%,
-      rgba(0, 0, 0, 0.4) 2px,
-      rgba(0, 0, 0, 0.6) 1px,
-      transparent 1.5px,
-      transparent 3px
-    );
-
-  background-size: 4px 4px;
-  opacity: .55;
-  mix-blend-mode: multiply;
-}
-
-/* 暗い水平干渉線 */
-.analog-noise::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-
-  background-image:
-    /* 横切る暗い走査線 */
-    linear-gradient(
-      to bottom,
-      transparent 20%,
-      rgba(52, 39, 39, 0.4) 30%,
-      rgba(53, 53, 53, 0.2) 50%,
-      rgba(41, 41, 41, 0.5) 70%,
-      transparent 100%
-    ),
-
-    /* 太い水平ノイズ */
-    repeating-linear-gradient(
-      to bottom,
-      transparent 20px,
-      transparent 35px,
-      rgba(47, 21, 43, 0.25) 36px,
-      rgba(32, 25, 31, 0.28) 39px,
-      transparent 44px
-    ),
-
-    /* 中央の暗い干渉帯 */
-    linear-gradient(
-      to bottom,
-      transparent 40%,
-      rgba(32, 2, 41, 0.3) 60%,
-      transparent 57%
-    );
-
-  background-size:
-    100% 180%,
-    100% 100%,
-    100% 100%;
-
-  background-position:
-    0 -100%,
-    0 0,
-    0 0;
-
-  background-repeat: no-repeat;
-}
-
-/* メインアニメーション */
-.analog-noise.is-active {
-  animation: analog-noise-flash 500ms steps(7, end) forwards;
-}
-
-/* ドットノイズ：最後の500ms */
-.analog-noise.is-active::before {
-  animation: analog-noise-static 650ms steps(6, end) both;
-}
-
-/* 走査線：最後の500ms */
-.analog-noise.is-active::after {
-  animation: scanline-sweep 600ms steps(8, end) 50ms both;
-}
-
-@keyframes analog-noise-flash {
-  0%, 84.6% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  87% {
-    opacity: .85;
-    transform: translateY(-5px);
-  }
-  92% {
-    opacity: .4;
-    transform: translateY(7px);
-  }
-  96% {
-    opacity: .9;
-    transform: translateY(-3px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-}
-
-@keyframes analog-noise-static {
-  0% {
-    transform: translate(0, 0);
-    opacity: .25;
-    clip-path: inset(0 0 0 0);
-  }
-  20% {
-    transform: translate(-4%, 2%);
-    opacity: .65;
-    clip-path: inset(18% 0 62% 0);
-  }
-  40% {
-    transform: translate(3%, -3%);
-    opacity: .4;
-    clip-path: inset(48% 0 35% 0);
-  }
-  60% {
-    transform: translate(-2%, 3%);
-    opacity: .75;
-    clip-path: inset(72% 0 12% 0);
-  }
-  80% {
-    transform: translate(4%, -1%);
-    opacity: .45;
-    clip-path: inset(30% 0 55% 0);
-  }
-  100% {
-    transform: translate(0, 0);
-    opacity: .25;
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes scanline-sweep {
-  0% {
-    background-position:
-      0 -100%,
-      0 0,
-      0 0;
-  }
-  100% {
-    background-position:
-      0 100%,
-      0 0,
-      0 0;
-  }
-}
 
 
 
@@ -1476,7 +1318,7 @@ body::before {
   /* Page headings */
 
   .page-heading h1 {
-    font-family: var(--strong);
+    font-family: var(--title);
     font-size: clamp(42px, 11vw, 64px);
   }
 
@@ -1662,6 +1504,17 @@ body::before {
     font-size: 12px;
   }
 
+  .merch-section{
+    padding-left: 32px;
+    width: auto;
+    align-items: center;
+  }
+
+
+  .merch-items {
+  width: fit-content;
+}
+
 
 
   /* Footer */
@@ -1701,7 +1554,6 @@ body::before {
   .hero-title {
     margin: 0 ;
     font-size: clamp(42px, 11vw, 64px);
-    font-family: var(--strong);
   }
 
   .hero-kicker {
@@ -1720,6 +1572,8 @@ body::before {
     height: 52px;
   }
 }
+
+
 
 @media (max-width: 360px) {
   .main-nav a {
