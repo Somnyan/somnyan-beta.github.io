@@ -1654,7 +1654,7 @@ body::before {
   }
 
     .home-cat {
-    left: clamp(-2%, 25vw, 30%);
+    left: clamp(-2%, 18vw, 25%);
     right: auto;
 }
 
