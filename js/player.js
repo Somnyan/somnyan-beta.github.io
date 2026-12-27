@@ -121,9 +121,9 @@
   if (!mediaSession || typeof MediaMetadata === "undefined") return;
 
   const metadata = {
-    title,
-    artist,
-    album: playlist,
+   title,
+   artist,
+   album: "from Somnyan In-ter-face",
     artwork: []
   };
 
