@@ -218,39 +218,48 @@ function publishMediaMetadata() {
   }
 
 
-  function startPlayback() {
-    if (!audio.src) {
-      audio.src = STREAM_URL;
-    }
-
-    // 再生開始時は必ずミュート解除
-    audio.muted = false;
-
-    const requestId = ++playRequestId;
-
-    setStatus("CONNECTING");
-    updatePlayButton();
-
-    audio.play()
-      .then(() => {
-        if (requestId !== playRequestId) return;
-
-        updatePlaybackStatus();
-      })
-      .catch((error) => {
-        if (requestId !== playRequestId) return;
-
-        console.warn("Radio playback failed:", error);
-
-        if (error.name === "NotAllowedError") {
-          setStatus("TAP TO LISTEN");
-        } else {
-          setStatus("PLAYBACK ERROR");
-        }
-
-        updatePlayButton();
-      });
+function startPlayback() {
+  if (!audio.src) {
+    audio.src = STREAM_URL;
   }
+
+  // Safari向け：再生操作時にセッションを初期化
+  if (mediaSession) {
+    try {
+      mediaSession.playbackState = "none";
+      publishMediaMetadata();
+    } catch (error) {
+      console.warn("Media session initialization failed:", error);
+    }
+  }
+
+  audio.muted = false;
+
+  const requestId = ++playRequestId;
+
+  setStatus("CONNECTING");
+  updatePlayButton();
+
+  audio.play()
+    .then(() => {
+      if (requestId !== playRequestId) return;
+      publishMediaMetadata();
+      updatePlaybackStatus();
+    })
+    .catch((error) => {
+      if (requestId !== playRequestId) return;
+
+      console.warn("Radio playback failed:", error);
+
+      if (error.name === "NotAllowedError") {
+        setStatus("TAP TO LISTEN");
+      } else {
+        setStatus("PLAYBACK ERROR");
+      }
+
+      updatePlayButton();
+    });
+}
 
   function toggleMute() {
     // まだ再生していない場合は、最初の再生を開始
